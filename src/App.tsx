@@ -1,11 +1,19 @@
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import { FeelingsWheel } from './components/FeelingsWheel';
+import type { EmotionNode } from './lib/types';
 
 function App() {
-  
-
+  const [selectedEmotion, setSelectedEmotion] = useState<EmotionNode | null>(null);
   return (
     <>
-      Hello World
+      <FeelingsWheel
+        selection={true}
+        selectedEmotion={selectedEmotion}
+        onSelectEmotion={(emotion) => {
+          setSelectedEmotion(emotion)
+        }}
+      />
     </>
   )
 }
